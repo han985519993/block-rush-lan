@@ -1,0 +1,16 @@
+node_modules/
+dist/
+public/
+.vite/
+.env*
+*.local
+*.log
+*.glb
+*.gltf
+*.blend*
+*.obj
+*.fbx
+*.bin
+*.zip
+*.html
+!/arena.html

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101c22">
+<link rel="icon" href="data:,">
+<title>积木突围 2.0 · 局域网联机</title>
+</head>
+<body data-mode="lobby">
+<canvas id="view"></canvas>
+<div id="shade"></div>
+<header>
+  <div id="brand"><svg viewBox="0 0 42 42"><path d="M1 10 20 0l20 10-19 10zM1 14l18 9v18L1 31zm22 9 17-9v8l-17 9zm0 12 17-9v6l-17 9z"/></svg> BLOCK RUSH <b>2.0</b></div>
+  <div id="session"><i></i><span id="type">局域网联机</span><button id="sound">音效 开</button><button id="full">全屏</button></div>
+</header>
+<main id="lobby">
+  <div class="eyebrow"><i></i>多人积木沙盒　 /　最多 8 人</div>
+  <h1>积木<em>突围</em></h1>
+  <form id="profile">
+    <label for="name">玩家昵称</label>
+    <input id="name" required maxlength="16" autocomplete="off" placeholder="输入昵称，创建本地角色">
+    <label>角色外形</label><div class="choices" id="models"></div>
+    <label>装备套装</label><div class="choices" id="suits"></div>
+    <div class="paint"><label>主题色</label><div id="colors"></div></div>
+    <button id="go" class="primary" disabled type="submit"><span id="action">正在载入地图</span><span>→</span></button>
+    <div id="message"></div>
+  </form>
+</main>
+<div id="rotate">↔　拖动人物旋转预览</div>
+<div id="gpu">正在检测 WebGL 2</div>
+<div id="hud">
+  <div id="board"><span id="count"></span><strong id="rules"></strong><span id="perf"></span></div>
+  <div id="prompt">Esc　菜单</div>
+  <div id="labels"></div>
+  <div id="focus"><i></i></div>
+  <div id="target"></div><div id="hitmark">×</div>
+  <div id="notice"></div>
+  <div id="hpPanel"><div><strong id="player"></strong><b id="hp">100</b><span> / 100</span></div>
+    <div class="track"><i id="life"></i></div><small id="protect"></small></div>
+  <div id="weapon"><div><strong id="tool"></strong><b id="ammo">01</b> / ∞</div>
+    <div class="track"><i id="charge"></i></div><small id="reload">就绪</small></div>
+  <div id="hints">Shift 冲刺　 Ctrl 蹲下　 X 翻滚　 C 视角　 Tab 战绩</div>
+  <div id="respawn" hidden></div>
+  <div id="ranking" hidden><h3>本局战绩</h3><div id="scores"></div></div>
+</div>
+<div id="hurt"></div>
+<section id="menu" hidden>
+  <article>
+    <div class="eyebrow">BLOCK RUSH　 /　局域网房间</div>
+    <h2>房间菜单</h2>
+    <p id="ip"></p>
+    <div class="controls">
+      <button id="camera">C · 切换视角</button>
+      <button id="orbit">V · 航拍</button>
+      <button id="outfit">更换装扮</button>
+      <button id="day">午后</button>
+      <button id="mute">音效 开</button>
+      <button id="quality">高清</button>
+      <button id="duel">切换对战</button>
+      <button id="reset">R · 全图复原</button>
+      <button id="clear">清理本地碎片</button>
+    </div>
+    <div id="wardrobe" hidden></div>
+    <label for="travel">地标传送</label><select id="travel"></select>
+    <p>WASD 移动 · Shift 冲刺 · 空格跳跃 · Ctrl 蹲下 · X 翻滚<br>左键使用工具 · 右键瞄准 · 1 拆解 · 2 共振 · 3 RPG<br>Tab 战绩 · F 全屏 · Esc 菜单 · P 解除鼠标锁定</p>
+    <p id="hardware"></p>
+    <button id="resume" class="primary">继续游戏 <span>→</span></button>
+  </article>
+</section>
+<script type="module" src="/src/arena/main.js"></script>
+</body></html>

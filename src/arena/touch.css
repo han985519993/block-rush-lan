@@ -1,0 +1,24 @@
+.touch #view,.touch #mobile>*{touch-action:none;-webkit-touch-callout:none}
+.touch :is(#hints,#prompt,#perf,#rotate){display:none}
+.touch #hud{font-size:12px;--pad:3vw}
+.touch #board{top:max(12px,env(safe-area-inset-top))}
+.touch #mobile>*{pointer-events:auto;position:fixed;display:grid;place-items:center;box-shadow:0 2px 9px #08182844}
+.touch #config{top:max(12px,env(safe-area-inset-top));right:3vw;padding:.8em 1.4em}
+.touch #pad,.touch #shoot,.touch #hop{background:#0a172b9c;border:2px solid #ffffff8a;border-radius:50%;color:white;font-size:16px}
+.touch #pad{bottom:4vh;left:5vw;width:clamp(90px,25vmin,130px);aspect-ratio:1}
+.touch #pad i{width:40%;aspect-ratio:1;border-radius:50%;background:#e1ff62}
+.touch #shoot{bottom:5vh;right:5vw;width:80px;height:80px;background:#d6fc49ed;color:#112139;font-size:19px}
+.touch #hop{bottom:calc(5vh + 45px);right:calc(5vw + 86px);width:52px;height:52px}
+.touch #hpPanel,.touch #weapon{top:calc(max(12px,env(safe-area-inset-top)) + 42px);bottom:auto;width:min(39vw,150px);padding:5px 9px;font-size:10px}
+.touch #hpPanel small,.touch #weapon small{display:none}
+.touch #notice{top:max(118px,26vh);font-size:11px}
+.touch #menu article{font-size:13px;padding:1em;margin:1em}
+.touch #lobby{font-size:clamp(10px,min(3.5vw,1.68vh),16px)}
+.touch #name{font-size:16px}
+@media(max-height:550px){
+ .touch #lobby{font-size:10px;top:46%;width:27em;bottom:auto;transform:translateY(-50%)}
+ .touch #lobby h1,.touch #lobby .eyebrow,.touch #gpu,.touch header{display:none}
+ .touch #name{padding:4px 8px;margin-bottom:6px}
+ .touch #notice{top:14%;max-width:48vw;overflow:hidden;text-overflow:ellipsis}
+ .touch #target{top:calc(50% + 32px)}
+}

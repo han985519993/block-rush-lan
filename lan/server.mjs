@@ -19,17 +19,19 @@ const users=new Map(), waiting=new Map(), shots=[], history=[], pending=new Map(
 let next=0, serial=0, duel=true, revision=0;
 const hostURL='http://127.0.0.1:'+port+'/#'+admin;
 const privateIP=ip=>/^(127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|169\.254\.)/.test(ip);
-const ips=Object.values(networkInterfaces()).flat().filter(a=>a.family==='IPv4'&&!a.internal&&privateIP(a.address)).map(a=>a.address);
+const getLanIps=()=>Object.values(networkInterfaces()).flat().filter(a=>a.family==='IPv4'&&!a.internal&&privateIP(a.address)).map(a=>a.address);
+let ips=getLanIps();
 function allowed(req) {
-  const addr=req.socket.remoteAddress;
+  const addr=String(req.socket.remoteAddress||'').replace(/^::ffff:/,'');
+  ips=getLanIps();
   return privateIP(addr) && ['localhost','127.0.0.1',...ips].some(ip=>req.headers.host===ip+':'+port);
 }
 const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css',};
 const server=createServer((req,res)=>{
   const path=req.url.split('?')[0];
   const file=path==='/' ? 'arena.html':path.slice(1);
-  const end=status=>{res.writeHead(status);res.end();};
-  if(!allowed(req))return end(403);
+  const end=(status,msg)=>{res.writeHead(status,msg?{'Content-Type':'text/plain; charset=utf-8'}:undefined);res.end(msg||'');};
+  if(!allowed(req))return end(403,`403 Forbidden: host ${req.headers.host} not in current LAN list (${ips.join(', ')})`);
   if(path==='/download'){
     const archive=join(base,'../BlockRush-Windows.zip');
     const info=statSync(archive,{throwIfNoEntry:false});

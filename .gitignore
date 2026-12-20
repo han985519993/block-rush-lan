@@ -10,7 +10,13 @@ public/
 *.blend*
 *.obj
 *.fbx
+*.stl
 *.bin
 *.zip
+*.mp4
+*.wav
+*.png
+*.jpg
+*.jpeg
 *.html
 !/arena.html
